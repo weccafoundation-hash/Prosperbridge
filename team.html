@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProsperBridge Wealth | Financial Education & Wealth Strategy Platform</title>
+  <meta name="description"
+    content="A premier financial strategy and implementation platform helping individuals and families build, protect, and preserve generational wealth.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-brand: #1E5C35;
+      --gold-accent: #D4A017;
+      --text-dark: #111827;
+      --soft-gray: #F9FAFB;
+      --medium-gray: #E5E7EB;
+      --white: #FFFFFF;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-fast: 0.2s ease;
+      --transition-slow: 0.4s ease;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: var(--soft-gray);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--primary-brand);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 60px 0;
+      }
+
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 4px;
+      transition: all var(--transition-fast);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background-color: var(--gold-accent);
+      color: var(--white);
+      border: 2px solid var(--gold-accent);
+    }
+
+    .btn-gold:hover {
+      background-color: #b58812;
+      border-color: #b58812;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 160, 23, 0.3);
+    }
+
+    .btn-outline-green {
+      background-color: transparent;
+      color: var(--primary-brand);
+      border: 2px solid var(--primary-brand);
+    }
+
+    .btn-outline-green:hover {
+      background-color: var(--primary-brand);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background-color: #1E5C35;
+      color: var(--white);
+      border: 2px solid #1E5C35;
+    }
+
+    .btn-dark:hover {
+      background-color: #1E5C35;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background-color: var(--white);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all var(--transition-fast);
+    }
+
+    .navbar .container {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 85px;
+      width: auto;
+      display: block;
+      opacity: 1 !important;
+      filter: none !important;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-accent);
+    }
+
+    .nav-cta {
+      background-color: var(--gold-accent);
+      color: var(--white) !important;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-cta:hover {
+      background-color: #b58812;
+      box-shadow: 0 4px 15px rgba(212, 160, 23, 0.3);
+      transform: translateY(-1px);
+    }
+
+        /* Mobile Nav */
+    .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--text-dark); cursor: pointer; z-index: 1001; position: relative; }
+    .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(17, 24, 39, 0.6); backdrop-filter: blur(4px); z-index: 998; opacity: 0; visibility: hidden; transition: all 0.4s ease; }
+    .mobile-overlay.active { opacity: 1; visibility: visible; }
+    @media (max-width: 992px) {
+      .nav-links { position: fixed; top: 0; right: -350px; width: 350px; max-width: 85vw; height: 100vh; background-color: var(--white); padding: 100px 32px 40px; box-shadow: -10px 0 30px rgba(0,0,0,0.1); display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 24px !important; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 999; margin: 0; }
+      .nav-links.active { right: 0; }
+      .nav-links a { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 1.1rem; }
+      .nav-links a.nav-cta { border-bottom: none; text-align: center; margin-top: auto; padding: 16px; border-radius: 8px; width: 100%; }
+      .mobile-menu-btn { display: block; }
+      .logo img { height: 60px; }
+    }
+/* INNER PAGE HERO (For inner pages) */
+    .page-hero {
+      position: relative;
+      min-height: 55vh;
+      height: auto;
+      padding-top: 180px;
+      padding-bottom: 80px;
+      display: flex;
+      align-items: center;
+      margin-top: 0;
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1E5C35 0%, rgba(18, 56, 32, 0.85) 100%);
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-size: 3.5rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .page-hero p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 800px;
+      margin: 0 auto;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .page-hero p {
+        font-size: 1.05rem;
+      }
+    }
+
+    /* SECTION UTILS */
+    .inner-section {
+      background-color: var(--soft-gray);
+    }
+
+    .inner-intro {
+      text-align: center;
+      margin-bottom: 60px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .inner-intro h2 {
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+      color: var(--primary-brand);
+    }
+
+    .inner-intro p {
+      font-size: 1.15rem;
+      color: #4B5563;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+
+    /* GRIDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .card {
+      background-color: var(--white);
+      padding: 40px 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      text-align: left;
+      height: 100%;
+      transition: all var(--transition-slow);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: var(--gold-accent);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--primary-brand);
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #4B5563;
+      font-size: 0.95rem;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (max-width: 992px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* BULLET LIST (Left/Right Layout) */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .problem-bg {
+      background-color: #F3F4F6;
+    }
+
+    .solution-bg {
+      background-color: var(--white);
+    }
+
+    .split-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+    }
+
+    .split-text p {
+      font-size: 1.1rem;
+      color: #4B5563;
+      margin-bottom: 32px;
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background-color: var(--white);
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .problem-bg .bullet-item {
+      border-left: 4px solid #EF4444;
+    }
+
+    .solution-bg .bullet-item {
+      border-left: 4px solid var(--primary-brand);
+      background-color: #F8FAFC;
+    }
+
+    .neutral-bg .bullet-item {
+      border-left: 4px solid var(--gold-accent);
+    }
+
+    .bullet-item i {
+      margin-top: 4px;
+      font-size: 1.25rem;
+    }
+
+    .problem-bg .bullet-item i {
+      color: #EF4444;
+    }
+
+    .solution-bg .bullet-item i {
+      color: var(--primary-brand);
+    }
+
+    .neutral-bg .bullet-item i {
+      color: var(--gold-accent);
+    }
+
+    .bullet-item span {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    @media (max-width: 992px) {
+      .split-section {
+        grid-template-columns: 1fr;
+      }
+
+      .solution-bg .split-section {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+    }
+
+    /* CTA SECTION */
+    .cta-bg {
+      background-color: var(--gold-accent);
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cta-bg h2 {
+      color: var(--white);
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-bg p {
+      color: var(--white);
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #1E5C35;
+      color: var(--white);
+      padding: 80px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 3fr 1.5fr 1.5fr 2fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-col p {
+      color: #9CA3AF;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      color: #9CA3AF;
+      font-size: 0.9rem;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold-accent);
+    }
+
+    .footer-col i {
+      width: 20px;
+      color: var(--gold-accent);
+      margin-right: 8px;
+    }
+
+    .footer-logo img {
+      height: 60px;
+      margin-bottom: 24px;
+      filter: brightness(0) invert(1);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      transition: all var(--transition-fast);
+    }
+
+    .social-links a:hover {
+      background-color: var(--gold-accent);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #6B7280;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* BOARD OF DIRECTORS */
+    .directors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .director-card {
+      background-color: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      transition: all var(--transition-slow);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .director-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .director-image {
+      width: 100%;
+      height: 300px;
+      background-color: var(--medium-gray);
+      background-size: cover;
+      background-position: center top;
+      object-fit: cover;
+    }
+
+    .img-mila {
+      background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop');
+    }
+
+    .img-dayo {
+      background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600&auto=format&fit=crop');
+    }
+
+    .img-toyosi {
+      background-image: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=600&auto=format&fit=crop');
+    }
+
+    .director-content {
+      padding: 2.5rem 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .director-content h3 {
+      font-size: 1.4rem;
+      color: var(--primary-brand);
+      margin-bottom: 0.5rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+
+    .director-divider {
+      width: 40px;
+      height: 2px;
+      background-color: var(--gold-accent);
+      margin-bottom: 0.75rem;
+      transition: width var(--transition-fast);
+    }
+
+    .director-card:hover .director-divider {
+      width: 60px;
+    }
+
+    .director-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6B7280;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .director-content p {
+      font-size: 0.95rem;
+      color: #4B5563;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .director-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 992px) {
+      .directors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .directors-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* Floating WhatsApp Button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      background-color: var(--primary-brand);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.2);
+      color: var(--gold-accent);
+    }
+</style>
+
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="logo.png" alt="ProsperBridge Wealth"></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="individuals.html">Individuals & Families</a>
+        <a href="business.html">Business Owners</a>
+        <a href="youth.html">Youth Literacy</a>
+        <a href="team.html">Join Our Team</a>
+        <a href="about.html">About (Meet Mila)</a>
+        <a href="contact.html" class="nav-cta">Book a Call</a>
+      </div>
+      <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <header class="page-hero"
+    style="background: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content" data-aos="fade-in" data-aos-duration="1500">
+      <h1 style="max-width: 900px; margin: 0 auto;">Build a Career with Purpose and Flexibility</h1>
+    </div>
+  </header>
+
+  <section class="section-padding neutral-bg">
+    <div class="container">
+      <div class="split-section" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto;">
+        <div style="text-align: center;">
+
+          <div class="bullet-list" data-aos="fade-up">
+            <div class="bullet-item"><i class="fas fa-check-circle"></i><span>Learn financial strategies</span></div>
+            <div class="bullet-item"><i class="fas fa-check-circle"></i><span>Help families</span></div>
+            <div class="bullet-item"><i class="fas fa-check-circle"></i><span>Earn additional income</span></div>
+            <div class="bullet-item"><i class="fas fa-check-circle"></i><span>Grow professionally</span></div>
+          </div>
+          <a href="contact.html" class="btn btn-gold" style="margin-top: 40px;">Explore Opportunity</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARD OF DIRECTORS (FROM GOVERNANCE) -->
+  <section class="section-padding" id="board" style="background-color: var(--white);">
+    <div class="container">
+      <div class="inner-intro" data-aos="fade-up">
+        <h2>Leadership Team</h2>
+        <div style="width: 60px; height: 3px; background-color: var(--gold-accent); margin: 24px auto;"></div>
+        <p>ProsperBridge is guided by experienced leaders committed to advancing financial
+          education, responsible wealth strategies, and long-term financial empowerment
+          for individuals, families, and business owners.</p>
+      </div>
+
+      <div class="directors-grid">
+        <!-- Director 1 -->
+        <div class="director-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="director-image img-mila"></div>
+          <div class="director-content">
+            <h3>Mila Dosumu</h3>
+            <div class="director-divider"></div>
+            <span class="director-title">Chief Executive Officer (CEO) & Director</span>
+            <p>Mila Dosumu leads ProsperBridge with a vision centered on expanding financial education and
+              empowering individuals, families, and entrepreneurs to build, protect, and preserve lasting
+              wealth. As Chief Executive Officer, she provides strategic leadership in developing
+              education-driven financial solutions that help clients make informed decisions around income
+              protection, retirement planning, and generational wealth creation.</p>
+            <p>Her leadership focuses on building a platform that bridges financial knowledge with practical
+              wealth strategies, enabling clients to move forward with clarity, confidence, and long-term
+              financial security.</p>
+          </div>
+        </div>
+
+        <!-- Director 2 -->
+        <div class="director-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="director-image img-dayo"></div>
+          <div class="director-content">
+            <h3>Dayo Obadofin</h3>
+            <div class="director-divider"></div>
+            <span class="director-title">COO</span>
+            <p>Dayo Obadofin contributes to ProsperBridge through strategic oversight and leadership support
+              focused on strengthening the organization’s mission of financial education and responsible
+              wealth strategy. His involvement helps guide the development of initiatives designed to
+              support long-term financial stability and empowerment for clients.</p>
+          </div>
+        </div>
+
+        <!-- Director 3 -->
+        <div class="director-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="director-image img-toyosi"></div>
+          <div class="director-content">
+            <h3>Toyosi Dosumu</h3>
+            <div class="director-divider"></div>
+            <span class="director-title">Director</span>
+            <p>Toyosi Dosumu supports ProsperBridge’s commitment to financial empowerment by contributing to
+              initiatives that promote education-based financial strategies and long-term planning. Her
+              focus aligns with the platform’s goal of helping individuals and families build structured
+              financial futures and lasting legacy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA SECTION -->
+  <section class="cta-bg">
+    <div class="container" data-aos="zoom-in">
+      <h2>Start Your Wealth Journey Today</h2>
+      <p>Whether you're just getting started or looking to optimize your current strategy, we're here to help.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="contact.html" class="btn btn-dark">Book a Free Consultation</a>
+        <a href="team.html" class="btn "
+          style="background-color: transparent; border: 2px solid var(--white); color: var(--white);">Speak With an
+          Advisor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo"><img src="logo.png" alt="ProsperBridge Wealth"></a>
+          <p>We combine financial education with personalized strategy and implementation to help individuals and
+            families build, protect, and transfer wealth.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="individuals.html">For Individuals & Families</a></li>
+            <li><a href="business.html">For Business Owners</a></li>
+            <li><a href="youth.html">Youth Financial Literacy</a></li>
+            <li><a href="team.html">Join Our Team</a></li>
+            <li><a href="about.html">About (Meet Mila)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="individuals.html">Protect Income</a></li>
+            <li><a href="business.html">Executive Bonus Plans</a></li>
+            <li><a href="contact.html">Book a Call</a></li>
+            <li><a href="team.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact & Info</h4>
+          <ul>
+            <li><i class="fas fa-envelope"></i> info@theprosperbridge.com</li>
+            <li><i class="fas fa-phone"></i> +1 443 600 9636</li>
+            <li><i class="fas fa-map-marker-alt"></i> 9500 Medical Center Drive<br><span style="margin-left:28px;">Suite
+                230-J, Largo MD 20774</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>We provide financial education and personalized strategies and, where appropriate, connect clients to
+          suitable financial solutions.</p>
+        <p style="margin-top: 12px;">&copy; ProsperBridge Wealth 2026. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/14436009636" class="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({ once: true, offset: 50, duration: 800 });
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+      if(mobileBtn && navLinks) {
+        let overlay = document.querySelector('.mobile-overlay');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.className = 'mobile-overlay';
+          document.body.appendChild(overlay);
+        }
+        
+        const closeMenu = () => {
+          navLinks.classList.remove('active');
+          overlay.classList.remove('active');
+          const icon = mobileBtn.querySelector('i');
+          if(icon) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+          document.body.style.overflow = '';
+        };
+
+        mobileBtn.addEventListener('click', () => {
+          if (navLinks.classList.contains('active')) {
+            closeMenu();
+          } else {
+            navLinks.classList.add('active');
+            overlay.classList.add('active');
+            const icon = mobileBtn.querySelector('i');
+            if(icon) { icon.classList.remove('fa-bars'); icon.classList.add('fa-times'); }
+            document.body.style.overflow = 'hidden';
+          }
+        });
+
+        overlay.addEventListener('click', closeMenu);
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      }
+    });
+  </script>
+</body>
+
+</html>
